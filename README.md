@@ -16,6 +16,7 @@ An end-to-end, portfolio-quality Natural Language Processing (NLP) system design
 ---
 
 ## Table of Contents
+- [Project Report (PDF)](#project-report-pdf)
 - [Problem Statement](#problem-statement)
 - [Dataset Architecture](#dataset-architecture)
 - [System Architecture & Approach](#system-architecture--approach)
@@ -30,6 +31,28 @@ An end-to-end, portfolio-quality Natural Language Processing (NLP) system design
 - [Limitations & Failure Modes](#limitations--failure-modes)
 - [Ethical Considerations](#ethical-considerations)
 - [Repository Structure](#repository-structure)
+- [References & Citations](#references--citations)
+
+---
+
+## Project Report (PDF)
+
+A comprehensive, 10-page formal technical report conforming to professional internship standards is available in the repository:
+📄 **[reports/project_report.pdf](reports/project_report.pdf)**
+
+The report includes:
+1. **Title Page** (Metadata, author credentials, project abstract)
+2. **Abstract** (Executive scientific summary)
+3. **Introduction** (Evolution of NLP from bag-of-words to self-attention in film criticism)
+4. **Problem Statement and Objectives** (Mathematical binary formulation and domain boundaries)
+5. **Dataset Description & EDA** (50,000 labeled reviews, split hygiene, sequence length CDF)
+6. **Tools, Technologies, and Architecture Diagram** (Component specifications and system flow)
+7. **Methodology and Implementation Details** (Preprocessing and specifications for all 5 model architectures)
+8. **Testing and Evaluation Evidence** (11/11 automated unit test suite and invariants)
+9. **Results and Comparative Analysis** (Tabular benchmarks, latency trade-offs, overlaid ROC curves)
+10. **Challenges, Limitations & Error Taxonomy** (Sarcasm, mixed sentiment, and complex negation breakdown)
+11. **Conclusion and Future Scope** (Key conclusions and production enhancements)
+12. **References** (Academic citations)
 
 ---
 
@@ -370,26 +393,35 @@ Tests include:
 
 ```
 movie-sentiment/
+├── .env.example                <- Template for environment configuration & cache paths
 ├── .gitignore                  <- Large weights and raw datasets gitignored
 ├── .streamlit/
 │   └── config.toml             <- Light theme styling configuration
 ├── Makefile                    <- Automated build and execution targets
 ├── README.md                   <- Comprehensive project documentation
 ├── requirements.txt            <- Pinned production dependencies
+├── app.py                      <- Root entrypoint for Streamlit & script launch
 ├── app/
 │   └── streamlit_app.py        <- Interactive Streamlit web application
 ├── data/
-│   └── raw/                    <- Extracted IMDB dataset & parquet caches
+│   ├── README.md               <- Dataset provenance, licensing, and schema
+│   ├── sample_test_reviews.csv <- Sample movie reviews for testing batch inference
+│   └── raw/                    <- Extracted IMDB dataset & parquet caches (gitignored)
 ├── notebooks/
 │   └── 01_eda.ipynb            <- Exploratory Data Analysis notebook
 ├── models/
 │   ├── tfidf_logreg.joblib     <- Trained Logistic Regression pipeline
 │   ├── tfidf_svm.joblib        <- Trained Calibrated Linear SVM pipeline
 │   ├── vocab.joblib            <- Built vocabulary for neural models
-│   ├── bilstm_best.pt          <- Best BiLSTM PyTorch checkpoint
-│   ├── cnn_best.pt             <- Best 1D Text CNN PyTorch checkpoint
+│   ├── bilstm_best.pt          <- Best BiLSTM PyTorch checkpoint (gitignored)
+│   ├── cnn_best.pt             <- Best 1D Text CNN PyTorch checkpoint (gitignored)
 │   └── distilbert/             <- Fine-tuned DistilBERT checkpoint & tokenizer
+├── results/
+│   ├── README.md               <- Results documentation overview
+│   ├── metrics.csv             <- Test set benchmark comparison table
+│   └── error_analysis.csv      <- Misclassified reviews with error patterns
 ├── reports/
+│   ├── project_report.pdf      <- Formal 10-page technical evaluation report (PDF)
 │   ├── metrics.csv             <- Test set benchmark comparison table
 │   ├── error_analysis.csv      <- Misclassified reviews with error patterns
 │   └── figures/                <- Publication-quality evaluation plots
@@ -412,6 +444,7 @@ movie-sentiment/
 │   ├── train.py                <- Training, early stopping, and checkpointing
 │   ├── evaluate.py             <- Evaluation metrics, plots, and error analysis
 │   ├── predict.py              <- Production inference API and CLI
+│   ├── generate_pdf_report.py  <- Publication PDF compiler (ReportLab)
 │   └── utils.py                <- Seeding, logging, and helpers
 └── tests/
     ├── test_data.py            <- Data integrity and split isolation tests
@@ -421,8 +454,20 @@ movie-sentiment/
 
 ---
 
+## References & Citations
+
+1. Maas, A. L., Daly, R. E., Pham, P. T., Huang, D., Ng, A. Y., & Potts, C. (2011). *Learning word vectors for sentiment analysis*. In Proceedings of the 49th Annual Meeting of the Association for Computational Linguistics: Human Language Technologies (pp. 142–150).
+2. Sanh, V., Debut, L., Chaumond, J., & Wolf, T. (2019). *DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter*. arXiv preprint arXiv:1910.01108.
+3. Kim, Y. (2014). *Convolutional neural networks for sentence classification*. In Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP) (pp. 1746–1751).
+4. Hochreiter, S., & Schmidhuber, J. (1997). *Long short-term memory*. Neural Computation, 9(8), 1735–1780.
+5. Pedregosa, F., et al. (2011). *Scikit-learn: Machine learning in Python*. Journal of Machine Learning Research, 12, 2825–2830.
+6. Paszke, A., et al. (2019). *PyTorch: An imperative style, high-performance deep learning library*. In Advances in Neural Information Processing Systems (NeurIPS), 32.
+
+---
+
 ## Author & Acknowledgments
 
 - **Author:** Jinesh Yohannan
-- **Dataset:** Maas et al. (2011), *Learning Word Vectors for Sentiment Analysis*, Stanford University.
-- **Frameworks:** PyTorch, Hugging Face Transformers, Scikit-learn, Streamlit.
+- **GitHub Repository:** [https://github.com/Jinesh1717/Movie-Review-Sentiment-Classification](https://github.com/Jinesh1717/Movie-Review-Sentiment-Classification)
+- **Dataset:** Stanford AI Lab / Maas et al. (2011) Large Movie Review Dataset.
+- **Frameworks:** PyTorch, Hugging Face Transformers, Scikit-learn, Streamlit, ReportLab.
